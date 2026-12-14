@@ -20,4 +20,4 @@
 | 自己改了 `pstack/`：生成、检查、提交推送、更新本机安装 | `fork/release.sh "feat(pstack): …"` |
 | 在 GitHub 合并了 sync PR 后，只更新本机安装 | `fork/release.sh` |
 
-改 `pstack/` 后必须重新生成 `harness/pstack/`（Claude Code 装的是这棵生成树），`release.sh` 和 `sync-upstream.sh` 都会自动做。
+改 `pstack/` 后必须重新生成 `harness/pstack/`（Claude Code 装的是这棵生成树），`release.sh` 和 `sync-upstream.sh` 都会自动做。`claude plugin update` 只比版本号，fork 不改版本号，所以 `release.sh` 用卸载重装来更新本机。

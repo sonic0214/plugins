@@ -13,5 +13,9 @@ if [ $# -gt 0 ]; then
   echo "已推送 $(git log --oneline -1)"
 fi
 claude plugin marketplace update cursor-plugins >/dev/null
-claude plugin update pstack@cursor-plugins 2>&1 | tail -1
+# plugin update 只比版本号，fork 不改版本号，所以卸载重装来拿最新内容
+claude plugin uninstall pstack@cursor-plugins >/dev/null 2>&1 || true
+claude plugin install pstack@cursor-plugins 2>&1 | tail -1
+f=$(find ~/.claude/plugins/cache/cursor-plugins/pstack -path '*poteto-mode/SKILL.md' | head -1)
+echo "已安装：$(git rev-parse --short origin/main)，定制检查：$(grep -c 'Subagent budget\|Sonnet 5.5 is the default' "$f") 处命中"
 echo "开一个新会话生效。"
