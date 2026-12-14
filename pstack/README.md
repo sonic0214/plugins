@@ -1,6 +1,6 @@
 # pstack
 
-> **fork note (sonic0214).** this fork tunes pstack for cost. the main change is a subagent budget: work stays in the main chat, a task spawns at most 2 subagents (set with `subagent cap` in the model rule, or by saying "fan out" / "开 N 个"), panels default to 2 seats, verification runs in the main chat, and every role defaults to sonnet 5.5. the rules live in the Subagent budget section of [`skills/poteto-mode/SKILL.md`](./skills/poteto-mode/SKILL.md).
+> **sstack (sonic0214's own stack).** this fork of pstack installs in claude code as `sstack@sonic-plugins`, so commands read `/sstack:poteto-mode`. it tunes pstack for cost. the main change is a subagent budget: work stays in the main chat, a task spawns at most 2 subagents (set with `subagent cap` in the model rule, or by saying "fan out" / "开 N 个"), panels default to 2 seats, verification runs in the main chat, and every role defaults to sonnet 5.5. the rules live in the Subagent budget section of [`skills/poteto-mode/SKILL.md`](./skills/poteto-mode/SKILL.md).
 
 i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.
 
@@ -23,13 +23,13 @@ fork it. improve it. make it yours. PRs are welcome!
 in claude code:
 
 ```bash
-/plugin marketplace add cursor/plugins
-/plugin install pstack@cursor-plugins
+/plugin marketplace add ~/Project/sstack
+/plugin install sstack@sonic-plugins
 ```
 
-claude code leaves auto-update off for third-party marketplaces, so pstack stays on the version you installed. to turn it on, run `/plugin`, open the **marketplaces** tab, select `cursor-plugins`, and choose **enable auto-update**. to update once by hand, run `claude plugin update pstack@cursor-plugins`.
+claude code leaves auto-update off for third-party marketplaces, so pstack stays on the version you installed. to turn it on, run `/plugin`, open the **marketplaces** tab, select `sonic-plugins`, and choose **enable auto-update**. to update once by hand, run `claude plugin update sstack@sonic-plugins`.
 
-claude code prefixes plugin commands and agents, so `/poteto-mode` is `/pstack:poteto-mode`. the [claude code adapter](./docs/harness/claude-code.md) maps every other cursor name. in claude code, `/pstack:setup-pstack` writes your model choices to `~/.claude/rules/pstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
+claude code prefixes plugin commands and agents, so `/poteto-mode` is `/sstack:poteto-mode`. the [claude code adapter](./docs/harness/claude-code.md) maps every other cursor name. in claude code, `/sstack:setup-pstack` writes your model choices to `~/.claude/rules/pstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
 
 claude code installs a generated copy of pstack, including this readme and the guide, from [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) at the repository root. after you change pstack, run `node scripts/generate-pstack-harness-trees.mjs` from the repository root and commit the result. ci fails while the generated copy is out of date.
 

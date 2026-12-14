@@ -11,6 +11,7 @@ need pstack/skills/poteto-mode/SKILL.md "Sonnet 5.5 is the default for every rol
 need pstack/skills/setup-pstack/SKILL.md "subagent cap: 2" "setup 写入 subagent cap"
 need pstack/skills/setup-pstack/SKILL.md "swarm workers: claude-sonnet-5-5-medium" "setup 默认 swarm 用 Sonnet"
 need .claude-plugin/marketplace.json '"name": "sonic-plugins"' "marketplace 名为 sonic-plugins"
+need pstack/plugin.json '"name": "sstack"' "Claude Code 插件名为 sstack"
 need pstack/agents/poteto-agent.md "model: claude-sonnet-5-5-high" "poteto-agent 默认 Sonnet"
 # 上游新增的 Opus 默认值（排除升级规则与迁移说明里的合法提及）
 hits=$(/usr/bin/grep -rn "default \`claude-opus\|use \`claude-opus\|runs on \`claude-opus" pstack/skills pstack/agents 2>/dev/null)
