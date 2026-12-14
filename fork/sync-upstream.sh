@@ -43,7 +43,7 @@ if ! git merge --no-ff --no-edit -q upstream/main; then
   if [ -n "$left" ]; then
     echo "以下源文件冲突，需要手工解决（分支 $br 保留在冲突状态）："; echo "$left"
     { echo; echo "## 合并冲突（需手工解决）"; echo "$left" | sed 's/^/- /'; } >> "$report"
-    cp "$report" /tmp/pstack-sync-report.md; echo "报告：/tmp/pstack-sync-report.md"
+    cp "$report" .git/pstack-sync-report.md; echo "报告：$(pwd)/.git/pstack-sync-report.md"
     exit 2
   fi
   git commit -q --no-edit
