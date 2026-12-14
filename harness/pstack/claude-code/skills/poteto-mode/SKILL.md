@@ -21,7 +21,7 @@ The remaining triggers live only here:
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
 - Starting any agent, whether a Task subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `poteto-agent`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
-- Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
+- Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**. All three run only within the Subagent budget below.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before commit → `/deslop` from the `cursor-team-kit` plugin. Before review → **no-comments**.
 - Shipping UI / IDE / CLI → `control-ui` or `control-cli` from `cursor-team-kit`.
@@ -83,23 +83,35 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
 
+## Subagent budget
+
+Every subagent costs tokens. It reads its brief, this skill, the leaf skills it needs, and the code it touches before doing any work. So this fork caps them. The cap overrides any playbook or routed skill that says delegate, fan out, spawn a panel, or get a second opinion.
+
+- **Work in the main chat by default.** Read, write, and verify in the chat that received the task. When a playbook step says delegate, do the step yourself unless one of the triggers below holds.
+- **Spawn only on a trigger.** (1) Bulk input would flood the main context, such as a large log, trace, profile, or transcript set, or a sweep across many files where you only need the summary. (2) The user asked for parallel work, a panel, or a number of agents. (3) Independent artifacts whose total work clearly exceeds what one chat can finish. Difficulty, a second opinion, review separation, and fresh eyes are not triggers.
+- **Per-task cap.** Read the `subagent cap` line in the pstack model rule. With no line, the cap is 2. Every spawn counts toward it: nested spawns, retries, respawns, judges, and verifiers. Raise the cap only when the user gives a number or says to fan out (`fan out`, `多开`, `开 N 个`), and then use their number. When a panel or swarm is sized above the cap, drop seats or slices until it fits.
+- **No nested fan-out.** A subagent spawns another only when its brief grants it a count, and that count comes out of the parent's cap.
+- **Verify in the main chat.** Rerun the check yourself. A separate verifier subagent counts toward the cap and needs a trigger.
+- **Batch before you split.** Put many small items in one brief before you spread them across workers. Prefer a script that does the sweep (the **build-the-lever** principle skill) to any fan-out.
+- **Count out loud.** End the final reply with `subagents: <used>/<cap>` and name each subagent's job in a few words.
+
 ## Subagents
 
-**Use `subagent_type: "poteto-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
+**When the Subagent budget allows a spawn, use `subagent_type: "poteto-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
 **Defaults for every `Task` call.** `run_in_background: true`, agent mode (readonly strips MCP), file pointers not inlined context, and an explicit model per role, Project workers included. `/setup-pstack` writes `~/.cursor/rules/pstack-models.mdc`, whose per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn `generalPurpose`, because `poteto-agent` defaults to Opus 5.5. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`. If the rule has no `# defaults: 3` line, an older setup wrote it. Keep honoring its lines, and tell the user once per session to rerun `/setup-pstack`.
 
 - Code, prose, and judgment: `claude-opus-5-5-xhigh-fast`.
 - Trivial mechanical edits: `claude-opus-5-5-high-fast`.
-- Diverse review and design panels: one runner each on `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, and `gemini-4-neon-xhigh`.
+- Diverse review and design panels: two runners, one each on `claude-opus-5-5-high-fast` and `gemini-4-neon-xhigh`.
 
 **Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
 
 **Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/setup-pstack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Opus 5.5 always runs its `-fast` slug. Verification always runs on the `swarm workers` model, `claude-opus-5-5-high-fast` by default. A Gemini seat runs at `gemini-4-neon-xhigh` unless its line names another level. If the Task tool rejects a slug, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid slug of the same family, then omit `model`. Say so.
 
-You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
+You own every subagent's work. Review the diff and write your own summary. When the user asks for a second opinion, it is the same prompt on another vendor's model.
 
-**Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
+**Fix rounds stay in the main chat.** Do a fix round, a follow-up, or a retry yourself. Hand it to a subagent only when it meets a Subagent budget trigger on its own. Then resume the existing subagent when the work needs state that lives in it, such as its checkout, its uncommitted changes, or a process it still runs. Otherwise give a fresh subagent the original brief, every later directive, and the prior agent's report and branch.
 
 ## Writing the reply
 
