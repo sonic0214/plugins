@@ -1,6 +1,6 @@
 # sonic0214 的 pstack fork
 
-上游是 `cursor/plugins`（remote `upstream`），本仓是 `sonic0214/plugins`（remote `origin`）。只改 `pstack/`，其他插件原样跟上游。
+上游是 `cursor/plugins`（remote `upstream`），本仓是 `sonic0214/plugins`（remote `origin`），本地在 `~/Project/pstack-fork`。marketplace 名改为 `sonic-plugins`，Claude Code 里插件全名是 `pstack@sonic-plugins`。只改 `pstack/`，其他插件原样跟上游。
 
 ## 本 fork 的定制
 
