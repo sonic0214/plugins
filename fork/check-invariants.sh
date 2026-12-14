@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# 检查 fork 的定制是否还在（上游合并后可能被覆盖）。不过就非零退出。
+set -u
+cd "$(dirname "$0")/.."
+fail=0
+need() { # file pattern description
+  if ! /usr/bin/grep -q -- "$2" "$1"; then echo "MISSING: $3 ($1)"; fail=1; fi
+}
+need pstack/skills/poteto-mode/SKILL.md "## Subagent budget" "Subagent budget 章节"
+need pstack/skills/poteto-mode/SKILL.md "Sonnet 5.5 is the default for every role" "Sonnet 默认模型规则"
+need pstack/skills/setup-pstack/SKILL.md "subagent cap: 2" "setup 写入 subagent cap"
+need pstack/skills/setup-pstack/SKILL.md "swarm workers: claude-sonnet-5-5-medium" "setup 默认 swarm 用 Sonnet"
+need pstack/agents/poteto-agent.md "model: claude-sonnet-5-5-high" "poteto-agent 默认 Sonnet"
+# 上游新增的 Opus 默认值（排除升级规则与迁移说明里的合法提及）
+hits=$(/usr/bin/grep -rn "default \`claude-opus\|use \`claude-opus\|runs on \`claude-opus" pstack/skills pstack/agents 2>/dev/null)
+if [ -n "$hits" ]; then echo "UPSTREAM OPUS DEFAULT:"; echo "$hits"; fail=1; fi
+hits=$(/usr/bin/grep -rln "Spawn all N\|fan subagents out\|in parallel subagents" pstack/skills 2>/dev/null | /usr/bin/grep -v "skills/\(swarm\|arena\)/")
+if [ -n "$hits" ]; then echo "NEW FAN-OUT TEXT (check against Subagent budget):"; echo "$hits"; fail=1; fi
+[ $fail -eq 0 ] && echo "fork invariants OK"
+exit $fail

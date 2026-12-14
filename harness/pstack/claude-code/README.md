@@ -1,6 +1,6 @@
 # pstack
 
-> **fork note (sonic0214).** this fork tunes pstack for cost. the main change is a subagent budget: work stays in the main chat, a task spawns at most 2 subagents (set with `subagent cap` in the model rule, or by saying "fan out" / "开 N 个"), panels default to 2 seats, and verification runs in the main chat. the rules live in the Subagent budget section of [`skills/poteto-mode/SKILL.md`](./skills/poteto-mode/SKILL.md).
+> **fork note (sonic0214).** this fork tunes pstack for cost. the main change is a subagent budget: work stays in the main chat, a task spawns at most 2 subagents (set with `subagent cap` in the model rule, or by saying "fan out" / "开 N 个"), panels default to 2 seats, verification runs in the main chat, and every role defaults to sonnet 5.5. the rules live in the Subagent budget section of [`skills/poteto-mode/SKILL.md`](./skills/poteto-mode/SKILL.md).
 
 i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.
 
@@ -42,7 +42,7 @@ two steps:
 
 new here? the [pstack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. stuck, or unsure which skill fits? ask [`/poteto-help`](./skills/poteto-help/SKILL.md).
 
-that's it. the other skills are situational, and the mode skill uses them for you as needed. out of the box, code delegates (feature, refactoring, bug fix, perf, hillclimb), prose, and judgment go to opus 5.5 at xhigh, and no role runs above xhigh. outside a review panel, fable 5.2 runs only when you name it or after two opus 5.5 runs of the same brief fail. the default panel is opus 5.5 / gemini 4 neon, and one task spawns at most 2 subagents unless you name a number. [`/setup-pstack`](./skills/setup-pstack/SKILL.md) changes any of it.
+that's it. the other skills are situational, and the mode skill uses them for you as needed. out of the box, code delegates (feature, refactoring, bug fix, perf, hillclimb), prose, and judgment go to sonnet 5.5 at high, and light work and verification to sonnet 5.5 at medium. opus 5.5 runs only when you name it or after two sonnet 5.5 runs of the same brief fail, and fable 5.2 only when you name it. the default panel is sonnet 5.5 / gemini 4 neon, and one task spawns at most 2 subagents unless you name a number. [`/setup-pstack`](./skills/setup-pstack/SKILL.md) changes any of it.
 
 ## usage
 
