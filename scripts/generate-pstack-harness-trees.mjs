@@ -133,6 +133,13 @@ function render() {
     const text = files.get(path).bytes.toString("utf8");
     if (wrap) files.get(path).bytes = Buffer.from(text.replace(/^(# .*)\n+/m, `$1\n\n${line}\n\n`));
   }
+  // fork: Codex ignores disable-model-invocation, so manual-only skills also need its own marker.
+  for (const skill of skills) {
+    const frontmatter = files.get(`skills/${skill}/SKILL.md`).bytes.toString("utf8").split(/^---$/m)[1] ?? "";
+    const path = `skills/${skill}/agents/openai.yaml`;
+    if (!/^disable-model-invocation:\s*true\s*$/m.test(frontmatter) || files.has(path)) continue;
+    files.set(path, { bytes: Buffer.from("policy:\n  allow_implicit_invocation: false\n"), executable: false });
+  }
   files.set("LICENSE", file(join(PSTACK, "LICENSE")));
   for (const manifest of MANIFESTS) files.set(manifest, file(join(PSTACK, "plugin.json")));
   for (const [path, entry] of files) {
