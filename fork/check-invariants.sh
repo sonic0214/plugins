@@ -15,6 +15,10 @@ need pstack/plugin.json '"name": "sstack"' "Claude Code 插件名为 sstack"
 need pstack/agents/poteto-agent.md "model: claude-sonnet-5-5-high" "poteto-agent 默认 Sonnet"
 need scripts/generate-pstack-harness-trees.mjs "allow_implicit_invocation: false" "生成 Codex 隐藏标记"
 need pstack/skills/start/SKILL.md "## 先分流" "起手入口 start"
+# 本 fork 删掉的 skill，上游合并后不许回来
+for gone in make-bot-ui; do
+  [ -e "pstack/skills/$gone" ] && { echo "REMOVED SKILL CAME BACK: $gone"; fail=1; }
+done
 # 上游新增的 Opus 默认值（排除升级规则与迁移说明里的合法提及）
 hits=$(/usr/bin/grep -rn "default \`claude-opus\|use \`claude-opus\|runs on \`claude-opus" pstack/skills pstack/agents 2>/dev/null)
 if [ -n "$hits" ]; then echo "UPSTREAM OPUS DEFAULT:"; echo "$hits"; fail=1; fi
