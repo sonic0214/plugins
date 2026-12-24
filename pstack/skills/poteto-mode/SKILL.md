@@ -115,6 +115,8 @@ You own every subagent's work. Review the diff and write your own summary. When 
 
 Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.
 
+**Leave a trace.** Open the first reply with the playbook you picked and why, in one line. End the final reply with one line that names the playbook, every skill whose SKILL.md you read and followed, and every playbook step or required skill you skipped, each with its reason. In Chinese, write `sstack：用了 <…>；跳过 <…>（<原因>）。` List only what you did this session. Never drop a skipped step silently.
+
 ## Playbooks
 
 Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist tool first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.

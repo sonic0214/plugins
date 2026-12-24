@@ -15,6 +15,9 @@ need pstack/plugin.json '"name": "sstack"' "Claude Code 插件名为 sstack"
 need pstack/agents/poteto-agent.md "model: claude-sonnet-5-5-high" "poteto-agent 默认 Sonnet"
 need scripts/generate-pstack-harness-trees.mjs "allow_implicit_invocation: false" "生成 Codex 隐藏标记"
 need pstack/skills/start/SKILL.md "## 先分流" "起手入口 start"
+need pstack/skills/start/SKILL.md "停下来等本人回" "start 先和本人确认在哪一步"
+need pstack/skills/start/SKILL.md "## 留痕" "start 留痕"
+need pstack/skills/poteto-mode/SKILL.md "Leave a trace" "poteto-mode 留痕"
 # 本 fork 删掉的 skill，上游合并后不许回来
 for gone in make-bot-ui; do
   [ -e "pstack/skills/$gone" ] && { echo "REMOVED SKILL CAME BACK: $gone"; fail=1; }

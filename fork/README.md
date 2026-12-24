@@ -9,7 +9,7 @@
 | 1 | Subagent budget：默认主会话干活，每任务最多 2 个 subagent，面板 2 席，验证在主会话 | `pstack/skills/poteto-mode/SKILL.md` §Subagent budget，及各 playbook / skill 的扇出点 |
 | 2 | 所有角色默认 Sonnet 5.5（代码/判断 high，轻活/验证 medium）；Opus 只在点名或 Sonnet 连败两次后上 | 同上 §Subagents，`setup-pstack` 默认表，`agents/poteto-agent.md` |
 | 3 | Codex 隐藏：只能手动调用的 skill 生成 `agents/openai.yaml`，Codex 里不占上下文，`$sstack:<名字>` 照常可用 | `scripts/generate-pstack-harness-trees.mjs` |
-| 4 | 起手入口 `start`：说任务就行，它判断直接做还是先想，缺哪样就走哪个 skill | `pstack/skills/start/SKILL.md`，`pstack/README.md` 一行 |
+| 4 | 起手入口 `start`：摆出六步各到哪了，和本人确认在哪一步、建议用哪个 skill，一步一步捋清楚再开工；`start` 和 `poteto-mode` 结尾都写用了什么、跳过什么 | `pstack/skills/start/SKILL.md`，`poteto-mode/SKILL.md` §Writing the reply，`pstack/README.md` 一行 |
 | 5 | 删掉用不上的 skill：`make-bot-ui`（只给 Grok Bot 用） | `pstack/skills/`，名单在 `fork/check-invariants.sh` |
 
 `fork/check-invariants.sh` 校验这些定制还在，上游合并后被覆盖会报出来。新增定制时同步在里面加一行检查。
