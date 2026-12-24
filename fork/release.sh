@@ -3,6 +3,8 @@
 # 用法：fork/release.sh "提交说明"   改了 pstack/ 之后：生成、检查、提交、推送备份、重装
 #      fork/release.sh              在 GitHub 合并了 sync PR 之后：拉最新、重装
 set -euo pipefail
+# claude 装在 ~/.local/bin，经 SSH 跑时 PATH 里没有它
+export PATH="$HOME/.local/bin:$PATH"
 cd "$(dirname "$0")/.."
 git checkout -q main
 git pull -q --ff-only origin main || echo "（拉取失败，按本地 main 继续）"
